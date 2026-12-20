@@ -7,6 +7,8 @@
 
 #include <SDL2/SDL.h>
 
+#include "Level.h"
+
 class Game {
 public:
     ~Game() noexcept;
@@ -16,11 +18,17 @@ public:
 
 private:
     void handleEvents();
+    void render() const;
+    void update(double deltaTime);
 
 private:
     SDL_Window* window = nullptr;
     SDL_Renderer* renderer = nullptr;
     bool running = false;
+
+    short levelNumber = 1;
+    LevelConfig levelConfig;
+    Level level;
 };
 
 

@@ -4,7 +4,7 @@
 int main() {
     Game game;
     if (!game.init()) {
-        std::cout << "Failed to initialize" << std::endl;
+        std::cerr << SDL_GetError() << std::endl;
         return 1;
     }
 

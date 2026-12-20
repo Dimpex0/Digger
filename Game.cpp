@@ -23,7 +23,7 @@ bool Game::init() {
         SDL_WINDOWPOS_CENTERED,
         SDL_WINDOWPOS_CENTERED,
         800, 600,
-        SDL_WINDOW_HIDDEN);
+        SDL_WINDOW_HIDDEN | SDL_WINDOW_FULLSCREEN_DESKTOP);
     if (!window) {
         return false;
     }
@@ -35,6 +35,13 @@ bool Game::init() {
         return false;
     }
 
+    SDL_DisplayMode displayMode;
+    if (SDL_GetDesktopDisplayMode(
+        SDL_GetWindowDisplayIndex(window), &displayMode) != 0) {
+        return false;
+    }
+
+    level.generate(levelConfig, displayMode.w, displayMode.h);
     SDL_ShowWindow(window);
 
     return true;
@@ -42,8 +49,23 @@ bool Game::init() {
 
 void Game::run() {
     running = true;
+
+    Uint64 previousTime = SDL_GetPerformanceCounter();
+    const Uint64 frequency = SDL_GetPerformanceFrequency();
+
     while (running) {
+        Uint64 currentTime = SDL_GetPerformanceCounter();
+
+        double deltaTime = static_cast<double>(currentTime - previousTime) / frequency;
+        previousTime = currentTime;
         handleEvents();
+
+        if (!running) {
+            break;
+        }
+
+        update(deltaTime);
+        render();
     }
 }
 
@@ -64,4 +86,15 @@ void Game::handleEvents() {
                 break;
         }
     }
+}
+
+void Game::render() const {
+    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+    SDL_RenderClear(renderer);
+    level.render(renderer);
+    SDL_RenderPresent(renderer);
+}
+
+void Game::update(double deltaTime) {
+    level.update(deltaTime);
 }
