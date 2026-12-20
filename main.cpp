@@ -1,11 +1,14 @@
 #include "Game.h"
+#include <iostream>
 
 int main() {
     Game game;
     if (!game.init()) {
+        std::cout << "Failed to initialize" << std::endl;
         return 1;
     }
 
-    SDL_Delay(5000);
+    game.run();
+
     return 0;
 }

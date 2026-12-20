@@ -15,8 +15,12 @@ public:
     void run();
 
 private:
+    void handleEvents();
+
+private:
     SDL_Window* window = nullptr;
     SDL_Renderer* renderer = nullptr;
+    bool running = false;
 };
 
 

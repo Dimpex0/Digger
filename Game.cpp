@@ -39,3 +39,29 @@ bool Game::init() {
 
     return true;
 }
+
+void Game::run() {
+    running = true;
+    while (running) {
+        handleEvents();
+    }
+}
+
+void Game::handleEvents() {
+    SDL_Event event;
+
+    while (SDL_PollEvent(&event)) {
+        switch (event.type) {
+            case SDL_QUIT:
+                running = false;
+                break;
+            case SDL_KEYDOWN:
+                if (event.key.keysym.sym == SDLK_ESCAPE) {
+                    running = false;
+                }
+                break;
+            default:
+                break;
+        }
+    }
+}
