@@ -19,13 +19,16 @@ enum class Tile {
 class Map {
 public:
     void init(int rows, int columns);
-    void initTunnels(const Position& player, const std::vector<Position>& enemies);
+    void initTunnels(const Position& player, const Position& enemy);
     void render(SDL_Renderer* renderer) const;
 
-    void dig(int row, int col);
+    void dig(const Position& position);
 
-    bool isInside(int row, int col) const;
-    bool isTunnel(int row, int col) const;
+    [[nodiscard]] bool isInside(const Position& position) const;
+    [[nodiscard]] bool isTunnel(const Position& position) const;
+
+    int getRows() const {return static_cast<int>(tiles.size()); }
+    int getColumns() const {return tiles.empty() ? 0 : static_cast<int>(tiles[0].size());}
 
 private:
 

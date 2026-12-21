@@ -13,6 +13,10 @@ add_executable(Digger main.cpp
         LevelConfig.h
         constants.h
         Position.h
+        Player.cpp
+        Player.h
+        Enemy.cpp
+        Enemy.h
 )
 
 find_package(SDL2 REQUIRED)

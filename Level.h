@@ -10,6 +10,7 @@
 #include "Map.h"
 
 #include "LevelConfig.h"
+#include "Player.h"
 
 
 class Level {
@@ -26,6 +27,7 @@ private:
 private:
     LevelConfig config;
     Map map;
+    Player player;
 };
 
 
