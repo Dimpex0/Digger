@@ -9,6 +9,8 @@
 
 #include <vector>
 
+#include "Position.h"
+
 enum class Tile {
     DIRT,
     TUNNEL,
@@ -16,7 +18,8 @@ enum class Tile {
 
 class Map {
 public:
-    void generate(int rows, int columns);
+    void init(int rows, int columns);
+    void initTunnels(const Position& player, const std::vector<Position>& enemies);
     void render(SDL_Renderer* renderer) const;
 
     void dig(int row, int col);

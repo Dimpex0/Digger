@@ -5,10 +5,14 @@
 #include "Map.h"
 #include "constants.h"
 
-void Map::generate(int rows, int columns) {
+void Map::init(int rows, int columns) {
     tiles.assign(
         rows,
         std::vector<Tile>(columns, Tile::DIRT));
+}
+
+void Map::initTunnels(const Position &player, const std::vector<Position> &enemies) {
+    
 }
 
 void Map::render(SDL_Renderer *renderer) const {

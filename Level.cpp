@@ -3,15 +3,14 @@
 //
 
 #include "Level.h"
-#include "constants.h"
 
 void Level::render(SDL_Renderer *renderer) const {
     map.render(renderer);
 }
 
-void Level::generate(const LevelConfig& config, int width, int height) {
+void Level::init(const LevelConfig& config) {
     this->config = config;
-    map.generate(height / TILE_SIZE, width / TILE_SIZE);
+    map.init(config.gridHeight, config.gridWidth);
 }
 
 void Level::update(double deltaTime) {

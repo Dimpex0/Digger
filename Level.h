@@ -14,7 +14,7 @@
 
 class Level {
 public:
-    void generate(const LevelConfig& config, int width, int height);
+    void init(const LevelConfig& config);
     void update(double deltaTime);
     void render(SDL_Renderer* renderer) const;
 

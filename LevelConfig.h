@@ -6,6 +6,8 @@
 #define DIGGER_LEVELCONFIG_H
 
 struct LevelConfig {
+    int gridWidth;
+    int gridHeight;
     short enemiesCount = 2;
 };
 

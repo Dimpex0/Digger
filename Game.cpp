@@ -4,6 +4,8 @@
 
 #include "Game.h"
 
+#include "constants.h"
+
 Game::~Game() noexcept {
     if (renderer) SDL_DestroyRenderer(renderer);
     if (window) SDL_DestroyWindow(window);
@@ -41,7 +43,9 @@ bool Game::init() {
         return false;
     }
 
-    level.generate(levelConfig, displayMode.w, displayMode.h);
+    levelConfig.gridWidth = displayMode.w / TILE_SIZE;
+    levelConfig.gridHeight = displayMode.h / TILE_SIZE;
+    level.init(levelConfig);
     SDL_ShowWindow(window);
 
     return true;

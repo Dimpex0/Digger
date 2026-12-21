@@ -12,6 +12,7 @@ add_executable(Digger main.cpp
         Map.h
         LevelConfig.h
         constants.h
+        Position.h
 )
 
 find_package(SDL2 REQUIRED)
