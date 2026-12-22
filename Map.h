@@ -30,6 +30,7 @@ public:
 
     [[nodiscard]] int getRows() const {return static_cast<int>(tiles.size()); }
     [[nodiscard]] int getColumns() const {return tiles.empty() ? 0 : static_cast<int>(tiles[0].size());}
+    [[nodiscard]] const std::vector<std::vector<Tile>>& getTiles() const { return tiles; }
 
 private:
 

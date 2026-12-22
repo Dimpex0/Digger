@@ -15,3 +15,26 @@ void Enemy::render(SDL_Renderer *renderer) const {
     SDL_Rect rect = {position.x * TILE_SIZE, position.y * TILE_SIZE, TILE_SIZE, TILE_SIZE};
     SDL_RenderFillRect(renderer, &rect);
 }
+
+void Enemy::move(Direction direction) {
+    Position next = position;
+
+    switch (direction) {
+        case Direction::UP:
+            next.y--;
+            break;
+        case Direction::DOWN:
+            next.y++;
+            break;
+        case Direction::LEFT:
+            next.x--;
+            break;
+        case Direction::RIGHT:
+            next.x++;
+            break;
+        case Direction::NONE:
+            break;
+    }
+
+    position = next;
+}

@@ -22,15 +22,16 @@ public:
     void restartAfterDeath();
 
     // Player actions
-    [[nodiscard]] Position generateStartPositionPlayer() const;
     void setPlayerDirection(Direction direction) {playerDirection = direction;}
+
+private:
+    // Player actions
+    [[nodiscard]] Position generateStartPositionPlayer() const;
     void movePlayer(Direction direction);
 
     // Enemy actions
     [[nodiscard]] Position generateStartPositionEnemy() const;
-
-
-private:
+    void moveEnemies(double deltaTime);
 
 private:
     LevelConfig config;
