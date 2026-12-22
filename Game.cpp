@@ -4,6 +4,8 @@
 
 #include "Game.h"
 
+#include <ctime>
+
 #include "constants.h"
 
 Game::~Game() noexcept {
@@ -70,7 +72,19 @@ void Game::run() {
 
         update(deltaTime);
         render();
+        SDL_Delay(32);
     }
+}
+
+Direction Game::getDirection() const {
+    const Uint8* keys = SDL_GetKeyboardState(nullptr);
+
+    if (keys[SDL_SCANCODE_UP]) return Direction::UP;
+    if (keys[SDL_SCANCODE_DOWN]) return Direction::DOWN;
+    if (keys[SDL_SCANCODE_LEFT]) return Direction::LEFT;
+    if (keys[SDL_SCANCODE_RIGHT]) return Direction::RIGHT;
+
+    return Direction::NONE;
 }
 
 void Game::handleEvents() {
@@ -90,6 +104,8 @@ void Game::handleEvents() {
                 break;
         }
     }
+
+    level.setPlayerDirection(getDirection());
 }
 
 void Game::render() const {

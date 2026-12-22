@@ -7,6 +7,7 @@
 
 #include <SDL2/SDL.h>
 
+#include "Direction.h"
 #include "Level.h"
 
 class Game {
@@ -15,6 +16,8 @@ public:
 
     bool init();
     void run();
+
+    [[nodiscard]] Direction getDirection() const;
 
 private:
     void handleEvents();

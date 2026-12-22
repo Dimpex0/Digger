@@ -19,15 +19,22 @@ public:
     void update(double deltaTime);
     void render(SDL_Renderer* renderer) const;
 
-    bool isCompleted() const;
+    [[nodiscard]] bool isCompleted() const;
     void restartAfterDeath();
+
+    // Player actions
+    void setPlayerDirection(Direction direction) {playerDirection = direction;}
+    void movePlayer(Direction direction);
 
 private:
 
 private:
     LevelConfig config;
+
     Map map;
+
     Player player;
+    Direction playerDirection = Direction::NONE;
 };
 
 

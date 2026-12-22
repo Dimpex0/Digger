@@ -17,6 +17,8 @@ add_executable(Digger main.cpp
         Player.h
         Enemy.cpp
         Enemy.h
+        Direction.h
+        Utils.h
 )
 
 find_package(SDL2 REQUIRED)

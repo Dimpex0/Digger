@@ -7,6 +7,7 @@
 
 #include <SDL_render.h>
 
+#include "Direction.h"
 #include "Position.h"
 
 
@@ -17,6 +18,8 @@ public:
 
     void setPosition(const Position& pos) {position = pos;}
     [[nodiscard]] const Position& getPosition() const {return position;}
+    [[nodiscard]] Position getNextPosition(Direction direction) const;
+    void move(const Position& next);
 
 private:
 

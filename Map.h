@@ -27,8 +27,8 @@ public:
     [[nodiscard]] bool isInside(const Position& position) const;
     [[nodiscard]] bool isTunnel(const Position& position) const;
 
-    int getRows() const {return static_cast<int>(tiles.size()); }
-    int getColumns() const {return tiles.empty() ? 0 : static_cast<int>(tiles[0].size());}
+    [[nodiscard]] int getRows() const {return static_cast<int>(tiles.size()); }
+    [[nodiscard]] int getColumns() const {return tiles.empty() ? 0 : static_cast<int>(tiles[0].size());}
 
 private:
 

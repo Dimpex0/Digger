@@ -9,6 +9,18 @@ void Level::render(SDL_Renderer *renderer) const {
     player.render(renderer);
 }
 
+void Level::movePlayer(Direction direction) {
+    if (direction == Direction::NONE) return;
+
+    Position nextPosition = player.getNextPosition(direction);
+
+    if (!map.isInside(nextPosition)) return;
+
+    map.dig(nextPosition);
+    player.move(nextPosition);
+    playerDirection = Direction::NONE;
+}
+
 void Level::init(const LevelConfig& config) {
     this->config = config;
     map.init(config.gridHeight, config.gridWidth);
@@ -17,5 +29,5 @@ void Level::init(const LevelConfig& config) {
 }
 
 void Level::update(double deltaTime) {
-
+    movePlayer(playerDirection);
 }
