@@ -13,7 +13,7 @@
 
 class Player {
 public:
-    const Position& init(int rows, int cols);
+    Player(const Position& position);
     void render(SDL_Renderer* renderer) const;
 
     void setPosition(const Position& pos) {position = pos;}

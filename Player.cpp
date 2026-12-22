@@ -7,11 +7,8 @@
 #include "constants.h"
 #include "Utils.h"
 
-const Position& Player::init(int rows, int cols) {
-    const int x = Utils::getRandom(0, static_cast<int>(cols * 0.20));
-    const int y = Utils::getRandom(static_cast<int>(rows * 0.80), rows - 1);
-    position = Position(x, y);
-    return position;
+Player::Player(const Position &position) {
+    this->position = position;
 }
 
 void Player::render(SDL_Renderer* renderer) const {

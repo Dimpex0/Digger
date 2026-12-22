@@ -26,8 +26,8 @@ bool Game::init() {
         "Digger",
         SDL_WINDOWPOS_CENTERED,
         SDL_WINDOWPOS_CENTERED,
-        800, 600,
-        SDL_WINDOW_HIDDEN | SDL_WINDOW_FULLSCREEN_DESKTOP);
+        1200, 700,
+        SDL_WINDOW_HIDDEN);
     if (!window) {
         return false;
     }
@@ -39,14 +39,8 @@ bool Game::init() {
         return false;
     }
 
-    SDL_DisplayMode displayMode;
-    if (SDL_GetDesktopDisplayMode(
-        SDL_GetWindowDisplayIndex(window), &displayMode) != 0) {
-        return false;
-    }
-
-    levelConfig.gridWidth = displayMode.w / TILE_SIZE;
-    levelConfig.gridHeight = displayMode.h / TILE_SIZE;
+    levelConfig.gridWidth = 1200 / TILE_SIZE;
+    levelConfig.gridHeight = 700 / TILE_SIZE;
     level.init(levelConfig);
     SDL_ShowWindow(window);
 

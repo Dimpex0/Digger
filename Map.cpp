@@ -7,7 +7,7 @@
 #include "Map.h"
 #include "constants.h"
 
-void Map::init(int rows, int columns) {
+Map::Map(int rows, int columns) {
     tiles.assign(
         rows,
         std::vector<Tile>(columns, Tile::DIRT));

@@ -4,9 +4,20 @@
 
 #include "Level.h"
 
+#include "Utils.h"
+
 void Level::render(SDL_Renderer *renderer) const {
     map.render(renderer);
     player.render(renderer);
+    for (const Enemy& enemy : enemies) {
+        enemy.render(renderer);
+    }
+}
+
+Position Level::generateStartPositionPlayer() const {
+    const int x = Utils::getRandom(0, static_cast<int>(config.gridWidth * 0.20));
+    const int y = Utils::getRandom(static_cast<int>(config.gridHeight * 0.80), config.gridHeight - 1);
+    return Position{x, y};
 }
 
 void Level::movePlayer(Direction direction) {
@@ -21,12 +32,20 @@ void Level::movePlayer(Direction direction) {
     playerDirection = Direction::NONE;
 }
 
-void Level::init(const LevelConfig& config) {
+Position Level::generateStartPositionEnemy() const {
+    const int x = Utils::getRandom(static_cast<int>(config.gridWidth * 0.80), config.gridWidth - 1);
+    const int y = Utils::getRandom(0, static_cast<int>(config.gridHeight * 0.20));
+    return Position{x, y};
+}
+
+Level::Level(const LevelConfig &config)
+    : player(generateStartPositionPlayer()), map(config.gridHeight, config.gridWidth)
+{
     this->config = config;
-    map.init(config.gridHeight, config.gridWidth);
-    const Position& playerPosition = player.init(config.gridHeight, config.gridWidth);
-    playerStartPosition = playerPosition;
-    map.initTunnels(playerPosition, {20, 5});
+    playerStartPosition = player.getPosition();
+    enemyStartPosition = generateStartPositionEnemy();
+    enemies.push_back(Enemy(enemyStartPosition));
+    map.initTunnels(playerStartPosition, enemyStartPosition);
 }
 
 void Level::update(double deltaTime) {

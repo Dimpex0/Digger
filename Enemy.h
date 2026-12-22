@@ -5,18 +5,24 @@
 #ifndef DIGGER_ENEMY_H
 #define DIGGER_ENEMY_H
 
+#include <SDL2/SDL.h>
+
 #include "Position.h"
 
 
 class Enemy {
 public:
+    Enemy(const Position& position);
+    void render(SDL_Renderer* renderer) const;
+
     void setPosition(const Position& pos) {position = pos;}
-    const Position& getPosition() const {return position;}
+    [[nodiscard]] const Position& getPosition() const {return position;}
 
 private:
 
 private:
     Position position;
+
 };
 
 
