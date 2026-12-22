@@ -13,6 +13,7 @@
 
 class Player {
 public:
+    Player() = default;
     Player(const Position& position);
     void render(SDL_Renderer* renderer) const;
 

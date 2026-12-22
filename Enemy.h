@@ -12,6 +12,7 @@
 
 class Enemy {
 public:
+    Enemy() = default;
     Enemy(const Position& position);
     void render(SDL_Renderer* renderer) const;
 

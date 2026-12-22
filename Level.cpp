@@ -38,13 +38,19 @@ Position Level::generateStartPositionEnemy() const {
     return Position{x, y};
 }
 
-Level::Level(const LevelConfig &config)
-    : player(generateStartPositionPlayer()), map(config.gridHeight, config.gridWidth)
-{
+void Level::init(const LevelConfig &config) {
     this->config = config;
-    playerStartPosition = player.getPosition();
+
+    map = Map(config.gridHeight, config.gridWidth);
+
+    playerStartPosition = generateStartPositionPlayer();
     enemyStartPosition = generateStartPositionEnemy();
-    enemies.push_back(Enemy(enemyStartPosition));
+
+    player.setPosition(playerStartPosition);
+
+    enemies.clear();
+    enemies.emplace_back(enemyStartPosition);
+
     map.initTunnels(playerStartPosition, enemyStartPosition);
 }
 

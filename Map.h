@@ -18,6 +18,7 @@ enum class Tile {
 
 class Map {
 public:
+    Map() = default;
     Map(int rows, int columns);
     void initTunnels(const Position& player, const Position& enemy);
     void render(SDL_Renderer* renderer) const;

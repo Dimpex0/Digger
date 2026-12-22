@@ -7,9 +7,9 @@
 #include "constants.h"
 #include "Utils.h"
 
-Player::Player(const Position &position) {
-    this->position = position;
-}
+Player::Player(const Position &position)
+    : position(position)
+{}
 
 void Player::render(SDL_Renderer* renderer) const {
     SDL_SetRenderDrawColor(renderer, 235, 235, 35, 255);
