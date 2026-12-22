@@ -34,6 +34,7 @@ private:
     Map map;
 
     Player player;
+    Position playerStartPosition;
     Direction playerDirection = Direction::NONE;
 };
 

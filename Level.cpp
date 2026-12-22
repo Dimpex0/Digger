@@ -25,6 +25,7 @@ void Level::init(const LevelConfig& config) {
     this->config = config;
     map.init(config.gridHeight, config.gridWidth);
     const Position& playerPosition = player.init(config.gridHeight, config.gridWidth);
+    playerStartPosition = playerPosition;
     map.initTunnels(playerPosition, {20, 5});
 }
 
