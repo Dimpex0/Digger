@@ -4,7 +4,6 @@
 
 #include "Level.h"
 
-#include <iostream>
 #include <queue>
 
 #include "constants.h"
