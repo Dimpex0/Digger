@@ -7,6 +7,7 @@
 #include <iostream>
 #include <queue>
 
+#include "constants.h"
 #include "Utils.h"
 
 void Level::render(SDL_Renderer *renderer) const {
@@ -42,77 +43,76 @@ Position Level::generateStartPositionEnemy() const {
 }
 
 void Level::moveEnemies(double deltaTime) {
-    static int TIMER = 1;
+    static double TIMER = ENEMY_MOVE_INTERVAL;
     if (TIMER >= deltaTime) {
         TIMER -= deltaTime;
         return;
     }
-    TIMER = 1;
-    std::cout << deltaTime << '\n';
+    TIMER = ENEMY_MOVE_INTERVAL;
+
+    for (Enemy& enemy : enemies) {
+        Direction direction = findEnemyDirection(enemy.getPosition(), false);
+
+        if (direction == Direction::NONE) {
+            direction = findEnemyDirection(enemy.getPosition(), true);
+        }
+
+        enemy.move(direction);
+    }
+}
+
+Direction Level::findEnemyDirection(const Position &start, bool allowOccupiedPath) const {
     struct Step {
         Position position;
-        int prevPosition;
         Direction startDirection;
     };
 
-    for (Enemy& enemy : enemies) {
-        std::vector<std::vector<bool>> visited(map.getRows(), std::vector<bool>(map.getColumns(), false));
+    std::vector<std::vector<bool>> visited(
+        map.getRows(), std::vector<bool>(map.getColumns(), false));
 
-        std::vector<Step> path;
-        std::queue<int> q;
-        q.push(0);
-        path.emplace_back(enemy.getPosition(), -1, Direction::NONE);
-        while (!q.empty()) {
-            int stepIndex = q.front();
-            Step currStep = path[stepIndex];
-            Position currPosition = currStep.position;
-            Direction currDirection = currStep.startDirection;
-            q.pop();
+    std::queue<Step> q;
+    q.emplace(start, Direction::NONE);
+    visited[start.y][start.x] = true;
 
-            if (currPosition == player.getPosition()) {
-                enemy.move(currDirection);
-                break;
-            }
+    while (!q.empty()) {
+        const Step curr = q.front();
+        q.pop();
 
-            Position nextPositions[4] = {
-                {currPosition.x + 1, currPosition.y},
-                {currPosition.x, currPosition.y + 1},
-                {currPosition.x - 1, currPosition.y},
-                {currPosition.x, currPosition.y - 1},
-            };
+        if (curr.position == player.getPosition()) {
+            return curr.startDirection;
+        }
 
-            Direction directions[4] = {
-                Direction::RIGHT,
-                Direction::DOWN,
-                Direction::LEFT,
-                Direction::UP
-            };
+        const Position nextPositions[] {
+            {curr.position.x + 1, curr.position.y},
+            {curr.position.x, curr.position.y + 1},
+            {curr.position.x - 1, curr.position.y},
+            {curr.position.x, curr.position.y - 1}
+        };
 
-            for (int i = 0; i < 4; i++) {
-                const Position& nextPosition = nextPositions[i];
+        constexpr Direction directions[] = {
+            Direction::RIGHT,
+            Direction::DOWN,
+            Direction::LEFT,
+            Direction::UP
+        };
 
-                if (map.isTunnel(nextPosition) &&
-                    !visited[nextPosition.y][nextPosition.x]) {
+        for (int i = 0; i < 4; i++) {
+            const Position& next = nextPositions[i];
 
-                    Direction nextDirection = currDirection;
+            if (!map.isTunnel(next) || visited[next.y][next.x]) continue;
 
-                    if (nextDirection == Direction::NONE) {
-                        nextDirection = directions[i];
-                    }
+            const bool isFirstStep = curr.startDirection == Direction::NONE;
 
-                    path.push_back({
-                        nextPosition,
-                        stepIndex,
-                        nextDirection
-                    });
+            if (isEnemyAt(next) && (!allowOccupiedPath || isFirstStep)) continue;
 
-                    visited[nextPosition.y][nextPosition.x] = true;
-                    q.push(static_cast<int>(path.size()) - 1);
-                    }
-            }
+            Direction direction = isFirstStep ? directions[i] : curr.startDirection;
+
+            visited[next.y][next.x] = true;
+            q.emplace(next, direction);
         }
     }
 
+    return Direction::NONE;
 }
 
 void Level::spawnEnemies(double deltaTime) {
@@ -123,11 +123,20 @@ void Level::spawnEnemies(double deltaTime) {
         return;
     }
 
-    TIMER = config.enemiesSpawnDelay;
-
-    if (enemies.size() < config.enemiesCount) {
+    if (enemies.size() < config.enemiesCount && !isEnemyAt(enemyStartPosition)) {
         enemies.emplace_back(enemyStartPosition);
+        TIMER = config.enemiesSpawnDelay;
     }
+}
+
+bool Level::isEnemyAt(const Position &position) const {
+    for (const Enemy& enemy : enemies) {
+        if (enemy.getPosition() == position) {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 void Level::init(const LevelConfig &config) {

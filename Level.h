@@ -32,7 +32,9 @@ private:
     // Enemy actions
     [[nodiscard]] Position generateStartPositionEnemy() const;
     void moveEnemies(double deltaTime);
+    [[nodiscard]] Direction findEnemyDirection(const Position& start, bool allowOccupiedPath) const;
     void spawnEnemies(double deltaTime);
+    [[nodiscard]] bool isEnemyAt(const Position& position) const;
 
 private:
     LevelConfig config;
