@@ -8,7 +8,8 @@
 struct LevelConfig {
     int gridWidth;
     int gridHeight;
-    short enemiesCount = 2;
+    int enemiesCount = 2;
+    int enemiesSpawnDelay = 5;
 };
 
 #endif //DIGGER_LEVELCONFIG_H

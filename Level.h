@@ -32,6 +32,7 @@ private:
     // Enemy actions
     [[nodiscard]] Position generateStartPositionEnemy() const;
     void moveEnemies(double deltaTime);
+    void spawnEnemies(double deltaTime);
 
 private:
     LevelConfig config;

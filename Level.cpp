@@ -115,6 +115,21 @@ void Level::moveEnemies(double deltaTime) {
 
 }
 
+void Level::spawnEnemies(double deltaTime) {
+    static double TIMER = config.enemiesSpawnDelay;
+
+    if (TIMER >= deltaTime) {
+        TIMER -= deltaTime;
+        return;
+    }
+
+    TIMER = config.enemiesSpawnDelay;
+
+    if (enemies.size() < config.enemiesCount) {
+        enemies.emplace_back(enemyStartPosition);
+    }
+}
+
 void Level::init(const LevelConfig &config) {
     this->config = config;
 
@@ -134,4 +149,5 @@ void Level::init(const LevelConfig &config) {
 void Level::update(double deltaTime) {
     movePlayer(playerDirection);
     moveEnemies(deltaTime);
+    spawnEnemies(deltaTime);
 }
